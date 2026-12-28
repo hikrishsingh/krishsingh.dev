@@ -68,7 +68,7 @@
 
   // Find somewhere a visitor can see: clear of windows and desktop icons.
   function spot() {
-    const o = desk.getBoundingClientRect(), taken = [...document.querySelectorAll('.win.open:not(.min),.icons a')].map(e => e.getBoundingClientRect())
+    const o = desk.getBoundingClientRect(), taken = [...document.querySelectorAll('.win.open:not(.min),.icons a,.spin.desk')].map(e => e.getBoundingClientRect())
     for (let i = 0; i < 80; i++) {
       const x = rnd(26, W - 26), y = rnd(50, H - 8), l = (x - 22) * PX, r = (x + 22) * PX, a = (y - 24) * PX, b = (y + 5) * PX
       if (!taken.some(q => l < q.right - o.left && r > q.left - o.left && a < q.bottom - o.top && b > q.top - o.top)) return [Math.round(x), Math.round(y)]

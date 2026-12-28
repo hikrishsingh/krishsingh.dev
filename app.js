@@ -107,24 +107,18 @@
     }
   }
   rings.forEach(r => orbit(r, 0))
-  const list = [...document.querySelectorAll('.files a')]; let pick = 0
-  rings.forEach(([b]) => { b.onclick = () => { const id = b.classList.contains('phone') ? 'projects' : list[pick++ % list.length].hash.slice(1); open(id); history.replaceState(null, '', '#' + id) } })
-  $('#projects').addEventListener('click', e => { if (e.target.closest('a,.spin')) $('#projects').classList.remove('hot') })
+  rings.forEach(([b]) => { b.onclick = () => { open('projects'); history.replaceState(null, '', '#projects') } })
 
   // Drawings
   const ns = 'http://www.w3.org/2000/svg', rail = $('#rail'), len = rail.getTotalLength(), N = 19
   const carts = Array.from({ length: N }, (_, i) => { const c = document.createElementNS(ns, 'rect'); for (const [k, v] of Object.entries({ x: -7, y: -5, width: 14, height: 10, fill: i ? '#a9cff0' : '#ff6a5e', stroke: '#fff' })) c.setAttribute(k, v); $('#carts').append(c); return c })
   const draw = t => carts.forEach((c, i) => { const d = (t / 40 + i * len / N) % len, p = rail.getPointAtLength(d), q = rail.getPointAtLength((d + 2) % len); c.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${Math.atan2(q.y - p.y, q.x - p.x) * 57.3})`) })
   draw(0)
-  const loop = t => { if (!calm.matches && $('#ride').matches('.open:not(.min)')) draw(t); if (!calm.matches && !touched && $('#reader').matches('.open:not(.min)')) { ry = -8 + Math.sin(t / 1800) * 26; turn() } if (!calm.matches) for (const r of rings) if (r[0].offsetParent && r[0].closest('.win').matches('.open:not(.min)')) orbit(r, -t / 1500); requestAnimationFrame(loop) }
+  const loop = t => { if (!calm.matches && $('#ride').matches('.open:not(.min)')) draw(t); if (!calm.matches && !touched && $('#reader').matches('.open:not(.min)')) { ry = -8 + Math.sin(t / 1800) * 26; turn() } if (!calm.matches) for (const r of rings) if (r[0].offsetParent && !r[0].closest('.win.min')) orbit(r, -t / 1500); requestAnimationFrame(loop) }
   requestAnimationFrame(loop)
   for (let i = 0; i < 26 * 5; i++) { const r = document.createElementNS(ns, 'rect'), v = (i * 7919 % 11) / 10; for (const [k, a] of Object.entries({ x: 7 + (i / 5 | 0) * 21, y: 13 + i % 5 * 21, width: 18, height: 18, fill: v < .2 ? '#e3dcd3' : `rgba(43,98,181,${.2 + v * .8})` })) r.setAttribute(k, a); $('#heat').append(r) }
 
-  // First view: the summary, with My Projects open and highlighted beside it. On a phone the summary fills the screen.
+  // First view: just the summary. My Projects opens from its icon or the spinning text.
   open('about', false)
-  if (!small.matches) {
-    const p = $('#projects'); if (desk.clientWidth < 1278) p.dataset.pos = '690,150,580'
-    p.classList.add('hot'); open('projects', false)
-  }
   if (location.hash) open(location.hash.slice(1), false)
 })()

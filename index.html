@@ -35,13 +35,15 @@
 
 <main id="desktop">
   <nav class="icons" aria-label="Desktop">
-    <a href="#projects"><svg><use href="#i-pc"/></svg><span>My Projects</span></a>
+    <a href="#projects" class="pick"><svg><use href="#i-pc"/></svg><span>My Projects</span></a>
     <a href="#experience"><svg><use href="#i-case"/></svg><span>Experience</span></a>
     <a href="#skills"><svg><use href="#i-tools"/></svg><span>Skills</span></a>
     <a href="Krish_Singh_Resume.pdf" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg><span>Resume.pdf</span></a>
     <a href="#contact"><svg><use href="#i-mail"/></svg><span>Contact</span></a>
     <a href="#about"><svg><use href="#i-user"/></svg><span>About Me</span></a>
   </nav>
+
+  <button type="button" class="spin desk" aria-label="Click me: open My Projects"><canvas width="250" height="112" aria-hidden="true"></canvas><svg aria-hidden="true"><use href="#i-pc"/></svg><canvas width="250" height="112" aria-hidden="true"></canvas></button>
 
   <section class="win" id="about" data-title="About Me" data-icon="i-user" data-pos="150,28,500">
     <h1>Krish Singh</h1>
@@ -53,7 +55,7 @@
   </section>
 
   <section class="win" id="projects" data-title="My Projects" data-icon="i-pc" data-pos="690,28,580" data-status="6 objects">
-    <div class="ptop"><h2><mark>My Projects</mark></h2><button type="button" class="spin" aria-label="Click me: open a project"><canvas width="250" height="112" aria-hidden="true"></canvas><svg aria-hidden="true"><use href="#i-pc"/></svg><canvas width="250" height="112" aria-hidden="true"></canvas></button></div>
+    <h2>My Projects</h2>
     <ul class="files">
       <li><a href="#ebay"><svg><use href="#i-tag"/></svg><b>eBay Listing App</b><span>Photos in, priced listings out. Python, Flask, Claude API</span></a></li>
       <li><a href="#ride"><svg><use href="#i-ride"/></svg><b>Ride Control System</b><span>19 carts, 6 scenes, live. Python, PyQt5</span></a></li>
