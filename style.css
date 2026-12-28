@@ -31,6 +31,14 @@ p{margin:0 0 12px}.lead{font-size:17px}.meta{color:#55504a;font-size:13px}
 .files li{margin:0}.files a{display:block;height:100%;padding:12px 8px;text-align:center;text-decoration:none;color:inherit;border:1px solid transparent}
 .files a:hover,.files a:focus-visible{background:#e4f0fb;border-color:var(--title)}
 .files svg{width:48px;height:48px;display:block;margin:0 auto 6px}.files b{display:block}.files span{font-size:13px;color:#55504a;line-height:1.35;display:block}
+.ptop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
+mark{background:var(--blue);color:#fff;padding:2px 8px}
+.spin{position:relative;width:250px;max-width:100%;height:112px;padding:0;border:0;background:none;cursor:pointer;display:block}
+.spin canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.spin svg{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-34px 0 0 -30px}
+.spin:hover svg{transform:scale(1.1)}
+.spin.phone{display:none}
+html:not(.js) .spin{display:none}
 figure{margin:0 0 12px}figcaption{font-size:12px;color:#55504a;margin-top:4px}
 img.shot{max-width:460px}
 img,.art{display:block;width:100%;height:auto;border:1px solid var(--dark)}.art{background:#f5f1ec;margin-bottom:12px}figure .art{margin:0}.art.dark{background:#16202c}
@@ -54,8 +62,12 @@ input[type=range]{vertical-align:middle;width:120px;accent-color:var(--blue)}
 .skills dt{font-weight:700}.skills dd{margin:0 0 10px}.links{font-size:16px}
 #bar{display:none}
 @media(prefers-reduced-motion:no-preference){.js .win.open{animation:pop .12s ease-out}}@keyframes pop{from{opacity:0;transform:scale(.98)}}
+.js .win.open.hot{box-shadow:inset 1px 1px #fff,inset -1px -1px var(--dark),0 0 0 4px #ffd23f}
+@media(prefers-reduced-motion:no-preference){.js .win.open.hot{animation:pop .12s ease-out,hot 1s ease-in-out infinite alternate}}@keyframes hot{to{box-shadow:inset 1px 1px #fff,inset -1px -1px var(--dark),0 0 0 4px #ffd23f,0 0 30px 10px #ffd23fb0}}
 .js,.js body{height:100%;overflow:hidden}
 .js #desktop{position:fixed;inset:0 0 var(--bar);overflow:hidden}
+#scenes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
+.js .icons{position:relative}
 .js .icons{flex-direction:column;align-content:flex-start;height:100%;gap:4px}
 .js .win{position:absolute;margin:0;display:none;flex-direction:column;max-width:none}
 .js .win.open{display:flex}.js .win.min{display:none}
@@ -74,4 +86,6 @@ input[type=range]{vertical-align:middle;width:120px;accent-color:var(--blue)}
  .tb button{width:38px;height:34px}.tb .mx{display:none}
  #tasks button{display:none}#tasks button[aria-pressed=true]{display:block;flex:1}
  .dev{--w:250px;--h:136px;--d:38px}.lcd{font-size:20px}
+ .spin.phone{display:block;margin:26px auto 0}
+ .body .ptop{justify-content:center;flex-direction:column}
 }

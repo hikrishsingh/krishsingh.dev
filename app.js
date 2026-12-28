@@ -91,17 +91,40 @@
   stage.onpointerup = stage.onpointercancel = () => { held = null }
   stage.onkeydown = e => { const k = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, 8], ArrowDown: [0, -8] }[e.key]; if (!k) return; e.preventDefault(); touched = true; ry += k[0]; rx += k[1]; turn() }
 
+  // "CLICK ME" in 3D pixels: each letter is built from small cubes that ride a ring around the icon.
+  const font = { C: '01110100011000010000100001000101110', L: '10000100001000010000100001000011111', I: '01110001000010000100001000010001110', K: '10001100101010011000101001001010001', M: '10001110111010110101100011000110001', E: '11111100001000011110100001000011111', '!': '00100001000010000100001000000000100', ' ': '0'.repeat(35) }
+  const words = 'CLICK ME! CLICK ME! ', cols = words.length * 6, R = 96, px = 2 * Math.PI * R / cols, cubes = []
+  ;[...words].forEach((ch, i) => [...font[ch]].forEach((on, k) => { if (on === '1') cubes.push([(i * 6 + k % 5 - 26) / cols * 2 * Math.PI, (k / 5 | 0) - 3]) }))
+  const rings = [...document.querySelectorAll('.spin')].map(b => [b, ...[...b.querySelectorAll('canvas')].map(c => c.getContext('2d'))])
+  const orbit = ([, back, near], a) => {
+    back.clearRect(0, 0, 250, 112); near.clearRect(0, 0, 250, 112); const all = []
+    for (const [at, row] of cubes) for (let d = 0; d < 4; d++) { const t = at + a, r = R - d * 2.4; all.push([r * Math.cos(t), r * Math.sin(t), row, d, Math.cos(t)]) }
+    all.sort((p, q) => p[0] - q[0])
+    for (const [z, x, row, d, c] of all) {
+      const s = 1 + z / R * .16, w = Math.max(2, Math.abs(c) * px * s), h = px * s, face = c > 0 ? d === 0 : d === 3, g = c > 0 ? near : back
+      g.fillStyle = face ? (c > 0 ? '#e23b2e' : '#d9a59f') : c > 0 ? '#7d1a12' : '#b98078'
+      g.fillRect(Math.round(125 + x * s - w / 2), Math.round(56 + z * .3 + row * h - h / 2), Math.ceil(w), Math.ceil(h) - (face ? 1 : 0))
+    }
+  }
+  rings.forEach(r => orbit(r, 0))
+  const list = [...document.querySelectorAll('.files a')]; let pick = 0
+  rings.forEach(([b]) => { b.onclick = () => { const id = b.classList.contains('phone') ? 'projects' : list[pick++ % list.length].hash.slice(1); open(id); history.replaceState(null, '', '#' + id) } })
+  $('#projects').addEventListener('click', e => { if (e.target.closest('a,.spin')) $('#projects').classList.remove('hot') })
+
   // Drawings
   const ns = 'http://www.w3.org/2000/svg', rail = $('#rail'), len = rail.getTotalLength(), N = 19
   const carts = Array.from({ length: N }, (_, i) => { const c = document.createElementNS(ns, 'rect'); for (const [k, v] of Object.entries({ x: -7, y: -5, width: 14, height: 10, fill: i ? '#a9cff0' : '#ff6a5e', stroke: '#fff' })) c.setAttribute(k, v); $('#carts').append(c); return c })
   const draw = t => carts.forEach((c, i) => { const d = (t / 40 + i * len / N) % len, p = rail.getPointAtLength(d), q = rail.getPointAtLength((d + 2) % len); c.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${Math.atan2(q.y - p.y, q.x - p.x) * 57.3})`) })
   draw(0)
-  const loop = t => { if (!calm.matches && $('#ride').matches('.open:not(.min)')) draw(t); if (!calm.matches && !touched && $('#reader').matches('.open:not(.min)')) { ry = -8 + Math.sin(t / 1800) * 26; turn() } requestAnimationFrame(loop) }
+  const loop = t => { if (!calm.matches && $('#ride').matches('.open:not(.min)')) draw(t); if (!calm.matches && !touched && $('#reader').matches('.open:not(.min)')) { ry = -8 + Math.sin(t / 1800) * 26; turn() } if (!calm.matches) for (const r of rings) if (r[0].offsetParent && r[0].closest('.win').matches('.open:not(.min)')) orbit(r, -t / 1500); requestAnimationFrame(loop) }
   requestAnimationFrame(loop)
   for (let i = 0; i < 26 * 5; i++) { const r = document.createElementNS(ns, 'rect'), v = (i * 7919 % 11) / 10; for (const [k, a] of Object.entries({ x: 7 + (i / 5 | 0) * 21, y: 13 + i % 5 * 21, width: 18, height: 18, fill: v < .2 ? '#e3dcd3' : `rgba(43,98,181,${.2 + v * .8})` })) r.setAttribute(k, a); $('#heat').append(r) }
 
-  // First view: the summary, with projects behind it on a large screen.
-  if (!small.matches) open('projects', false)
+  // First view: the summary, with My Projects open and highlighted beside it. On a phone the summary fills the screen.
   open('about', false)
+  if (!small.matches) {
+    const p = $('#projects'); if (desk.clientWidth < 1278) p.dataset.pos = '690,150,580'
+    p.classList.add('hot'); open('projects', false)
+  }
   if (location.hash) open(location.hash.slice(1), false)
 })()
